@@ -114,6 +114,20 @@ object MusicDownloader {
         ctx: Context, fileName: String, mime: String, folder: String,
         t: MusicTrackEntity, album: String, write: (java.io.OutputStream) -> Unit
     ): Uri {
+        // Preferred: shared Movies/VoxFeed/ so VoxDeck sees the file immediately (needs file access).
+        if (SharedLibrary.hasAccess(ctx)) {
+            val shared = runCatching {
+                val dir = SharedLibrary.root.apply { mkdirs() }
+                var f = File(dir, fileName)
+                var n = 1
+                val base = f.nameWithoutExtension; val ext = f.extension
+                while (f.exists()) f = File(dir, "$base (${n++}).$ext")
+                try { f.outputStream().use { write(it) } } catch (e: Exception) { f.delete(); throw e }
+                android.media.MediaScannerConnection.scanFile(ctx, arrayOf(f.absolutePath), null, null)
+                Uri.fromFile(f)
+            }.onFailure { Log.w(TAG, "Shared save failed, falling back", it) }.getOrNull()
+            if (shared != null) return shared
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             val values = ContentValues().apply {
                 put(MediaStore.Audio.Media.DISPLAY_NAME, fileName)

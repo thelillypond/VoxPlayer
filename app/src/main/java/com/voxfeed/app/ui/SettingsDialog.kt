@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import com.voxfeed.app.data.BackupManager
 import com.voxfeed.app.data.ChannelEntity
+import com.voxfeed.app.data.SharedLibrary
 import com.voxfeed.app.data.SubFeedEntity
 import com.voxfeed.app.worker.PollPrefs
 import kotlinx.coroutines.launch
@@ -79,6 +80,20 @@ fun SettingsDialog(
         PollPrefs.setVoxAlertsEnabled(ctx, granted)
         PollPrefs.schedule(ctx)
         status = if (granted) "Notifications enabled" else "Notification permission was denied"
+    }
+
+    var fileAccess by remember { mutableStateOf(SharedLibrary.hasAccess(ctx)) }
+    val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val obs = androidx.lifecycle.LifecycleEventObserver { _, e ->
+            if (e == androidx.lifecycle.Lifecycle.Event.ON_RESUME) fileAccess = SharedLibrary.hasAccess(ctx)
+        }
+        lifecycleOwner.lifecycle.addObserver(obs)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(obs) }
+    }
+    val storageLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        fileAccess = granted
+        if (granted) SharedLibrary.launchRefresh(ctx)
     }
 
     fun run(block: suspend () -> String) {
@@ -227,6 +242,20 @@ fun SettingsDialog(
         Chip("Clickable links: ${if (hyperlinks) "On" else "Off"}", hyperlinks) {
             hyperlinks = !hyperlinks
             PollPrefs.setHyperlinks(ctx, hyperlinks)
+        }
+
+        AppLabel("Shared Library (Movies/VoxFeed)", Palette.Amber, 13.sp)
+        if (!fileAccess) {
+            Text("VoxPlayer needs All files access to share tracks and playlists with VoxDeck.", color = Palette.Dim, fontSize = 12.sp)
+            ActionButton("Allow File Access", {
+                if (Build.VERSION.SDK_INT >= 30) {
+                    val pkg = android.net.Uri.parse("package:${ctx.packageName}")
+                    runCatching { ctx.startActivity(android.content.Intent(android.provider.Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, pkg)) }
+                        .onFailure { ctx.startActivity(android.content.Intent(android.provider.Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION)) }
+                } else storageLauncher.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+            }, Modifier.fillMaxWidth(), accent = true)
+        } else {
+            ActionButton("Scan Shared Library", { run { SharedLibrary.refresh(ctx) } }, Modifier.fillMaxWidth(), enabled = !working)
         }
 
         AppLabel("Backup & Restore", Palette.Amber, 13.sp)

@@ -73,6 +73,13 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        // Startup + resume: index Movies/VoxFeed and pick up .m3u edits from VoxDeck.
+        com.voxfeed.app.data.SharedLibrary.start(applicationContext)
+        com.voxfeed.app.data.SharedLibrary.launchRefresh(applicationContext)
+    }
+
     override fun onNewIntent(intent: android.content.Intent) {
         super.onNewIntent(intent)
         setIntent(intent)

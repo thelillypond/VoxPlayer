@@ -92,7 +92,7 @@
         .card p { font-size: 0.9rem; color: var(--muted); }
         .shots {
           display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+          grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
           gap: 0.85rem;
         }
         .shot {
@@ -129,6 +129,19 @@
           font-size: 0.85rem;
           color: var(--muted);
         }
+        .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; }
+        .cta-row .cta { margin-bottom: 0; text-align: center; }
+        .cta.secondary { background: transparent; color: var(--phosphor); border: 1px solid var(--phosphor); }
+        .cta.secondary:hover { background: rgba(74, 246, 38, 0.1); }
+        .install { border: 1px solid var(--border); background: #0e1210; padding: 1rem 1.25rem; margin-bottom: 2rem; font-size: 0.88rem; }
+        .install h3 { color: var(--amber); font-size: 0.95rem; margin-bottom: 0.4rem; }
+        .install ol { padding-left: 1.25rem; }
+        .shot .ph { display: none; aspect-ratio: 9 / 16; width: 100%; margin-bottom: 0.5rem; border: 1px dashed var(--border);
+          background: repeating-linear-gradient(45deg, #0e1210, #0e1210 10px, #121715 10px, #121715 20px);
+          color: var(--muted); font-size: 0.72rem; align-items: center; justify-content: center; padding: 0.5rem; }
+        .shot.missing img { display: none; }
+        .shot.missing .ph { display: flex; }
+        .shot small { display: block; color: var(--muted); font-size: 0.7rem; margin-top: 0.2rem; }
         footer {
           border-top: 1px solid var(--border);
           margin-top: 2rem;
@@ -140,54 +153,70 @@
 </head>
 <body>
 <main class="container">
-    <div class="status">ZERO-ALGORITHM VIDEO &amp; AUDIO</div>
+    <div class="status">AD-FREE AUDIO, PODCASTS &amp; VIDEO // v1.2.0</div>
     <h1>VoxPlayer</h1>
     <p class="tagline">
-        Reclaim your attention from YouTube's algorithm. A local-first Android RSS feed reader, on-demand Gemini AI video summarizer, and offline audio deck with zero Shorts, recommendations, or Google account tracking.
+        An ad-free Android audio, podcast, and video-stream player with full Android Auto support and zero-login Spotify playlist importing. Local-first, no Google account, no Shorts, no recommendations.
     </p>
-    <a class="cta" href="https://github.com/thelillypond/VoxPlayer/releases/latest">DOWNLOAD LATEST APK (ANDROID 8.0+)</a>
-    <span class="sub-cta">Open source on <a href="https://github.com/thelillypond/VoxPlayer">GitHub (thelillypond/VoxPlayer)</a></span>
+    <div class="cta-row">
+        <a class="cta" href="https://github.com/thelillypond/VoxPlayer/releases/latest/download/voxplayer1.2.0.apk">DOWNLOAD APK (v1.2.0)</a>
+        <a class="cta secondary" href="https://github.com/thelillypond/VoxPlayer">VIEW ON GITHUB</a>
+    </div>
+    <span class="sub-cta">Android 8.0+ &middot; Open source: <a href="https://github.com/thelillypond/VoxPlayer">thelillypond/VoxPlayer</a></span>
+
+    <section class="install">
+        <h3>// 3-STEP SIDELOAD &amp; ANDROID AUTO SETUP</h3>
+        <ol>
+            <li>Download the APK and, when Android asks, allow <strong>Install unknown apps</strong> for your browser or file manager.</li>
+            <li>Open the downloaded file and tap <strong>Install</strong>, then launch VoxPlayer once.</li>
+            <li>For Android Auto: open Android Auto settings, tap the version number 10 times to enable developer mode, then in its menu turn on <strong>Unknown sources</strong>. VoxPlayer then appears in your head unit's media apps.</li>
+        </ol>
+    </section>
 
     <section class="grid">
         <div class="card">
-            <h3>[01] PURE RSS FEED</h3>
-            <p>Subscribe directly to channels without logging in. No home feed, no Shorts, and no autoplay rabbit holes.</p>
+            <h3>[01] ANDROID AUTO READY</h3>
+            <p>Browse Cached Tracks, Playlists, Favorites, Podcasts, and Video Playlists on your head unit with Play All / Shuffle, queue controls, and voice search.</p>
         </div>
         <div class="card">
-            <h3>[02] GEMINI AI TRIAGE</h3>
-            <p>Plug in your own free Gemini API key to scan videos at Brief, Standard, or Deep depth before committing your time.</p>
+            <h3>[02] ZERO-LOGIN SPOTIFY IMPORTER</h3>
+            <p>Paste public Spotify playlist links or import CSV/TXT exports (Exportify, Chosic, TuneMyMusic) to build playable playlists automatically.</p>
         </div>
         <div class="card">
-            <h3>[03] CHAPTERS &amp; KEY JUMPS</h3>
-            <p>View full video chapters at a glance or tap key points in the AI scan readout to cut straight to the exact moment of interest.</p>
+            <h3>[03] INSTANT STREAM &amp; OFFLINE CACHE</h3>
+            <p>Play immediately or queue non-blocking background downloads, with automatic expired-URL refresh so streams keep playing.</p>
         </div>
         <div class="card">
-            <h3>[04] AUDIO DECK</h3>
-            <p>Cache maximum-bitrate audio locally for offline listening with playlists, favourites, genre tags, and live equalizer bars. Videos get the same custom playlists.</p>
+            <h3>[04] YOUTUBE FEEDS &amp; AI CHAPTERS</h3>
+            <p>Follow channels ad-free with AI chapter breakdowns and background audio playback.</p>
+        </div>
+        <div class="card">
+            <h3>[05] ONE-FILE JSON BACKUP &amp; RESTORE</h3>
+            <p>Export and restore all feeds, playlists, and tracks in a single <code>.json</code> file.</p>
         </div>
     </section>
 
     <h2 class="section-title">// INTERFACE TELEMETRY</h2>
     <section class="shots">
         <figure class="shot">
-            <img src="screenshots/feed.png" alt="VoxPlayer RSS Feed Screen" />
-            <span>[RSS CHANNEL FEED]</span>
+            <img src="screenshots/audio-deck.png" alt="VoxPlayer Audio Deck and Offline Cache" loading="lazy" onerror="this.parentNode.classList.add('missing')" />
+            <div class="ph">[ screenshots/audio-deck.png ]</div>
+            <span>[AUDIO DECK &amp; OFFLINE CACHE]</span>
         </figure>
         <figure class="shot">
-            <img src="screenshots/scan.png" alt="VoxPlayer Gemini AI Video Summary" />
-            <span>[GEMINI AI SCAN]</span>
+            <img src="screenshots/android-auto.png" alt="VoxPlayer on the Android Auto head unit" loading="lazy" onerror="this.parentNode.classList.add('missing')" />
+            <div class="ph">[ screenshots/android-auto.png ]</div>
+            <span>[ANDROID AUTO HEAD UNIT VIEW]</span>
         </figure>
         <figure class="shot">
-            <img src="screenshots/chapters.png" alt="VoxPlayer Video Chapters and Timestamp Jump" />
-            <span>[CHAPTERS &amp; KEY JUMPS]</span>
+            <img src="screenshots/spotify-import.png" alt="VoxPlayer Spotify playlist importer" loading="lazy" onerror="this.parentNode.classList.add('missing')" />
+            <div class="ph">[ screenshots/spotify-import.png ]</div>
+            <span>[SPOTIFY PLAYLIST IMPORTER]</span>
         </figure>
         <figure class="shot">
-            <img src="screenshots/extract.png" alt="VoxPlayer Audio Extraction" />
-            <span>[AUDIO EXTRACTION]</span>
-        </figure>
-        <figure class="shot">
-            <img src="screenshots/voxdeck.png" alt="VoxPlayer Offline Audio Deck" />
-            <span>[AUDIO DECK]</span>
+            <img src="screenshots/feed-chapters.png" alt="VoxPlayer channel feed with AI chapters" loading="lazy" onerror="this.parentNode.classList.add('missing')" />
+            <div class="ph">[ screenshots/feed-chapters.png ]</div>
+            <span>[CHANNEL FEED &amp; AI CHAPTERS]</span>
         </figure>
     </section>
 
@@ -205,7 +234,7 @@
     </section>
 
     <footer>
-        INSTALL NOTE: Enable "Install unknown apps" for your browser when prompted by Android to sideload the signed APK.
+        VoxPlayer v1.2.0 &middot; Sideload note: enable "Install unknown apps" for your browser when prompted by Android.
     </footer>
 </main>
 </body>
