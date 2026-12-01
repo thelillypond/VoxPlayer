@@ -7,6 +7,7 @@ import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.os.Build
 import android.os.Environment
+import android.provider.MediaStore
 import android.provider.OpenableColumns
 import android.util.Log
 import androidx.core.content.ContextCompat
@@ -78,6 +79,63 @@ object SharedLibrary {
     }
 
     fun launchRefresh(ctx: Context) { scope.launch { refresh(ctx) } }
+
+    // ---------------------------------------------------------------- genre
+
+    private val tagMutex = Mutex()
+
+    private fun resolveFile(ctx: Context, uri: String): File? {
+        val u = Uri.parse(uri)
+        return when (u.scheme) {
+            "file" -> u.path?.let(::File)
+            "content" -> runCatching {
+                ctx.contentResolver.query(u, arrayOf(MediaStore.MediaColumns.DATA), null, null, null)
+                    ?.use { if (it.moveToFirst()) it.getString(0) else null }
+            }.getOrNull()?.let(::File)
+            else -> null
+        }
+    }
+
+    /**
+     * Saves [genre] to the database, then writes it into the embedded GENRE tag of the downloaded file(s)
+     * (temp file + atomic rename) and triggers an immediate MediaStore rescan. The DB write always happens;
+     * a tag failure never rolls it back. Returns a short status message for the banner.
+     */
+    suspend fun setGenre(ctx: Context, track: MusicTrackEntity, genre: String): String = withContext(Dispatchers.IO) {
+        val app = ctx.applicationContext
+        val dao = VoxDatabase.get(app).musicDao()
+        dao.setGenreBySource(track.sourceUrl, genre)
+        val label = "Genre: $genre"
+        val uris = (dao.getAllTracks().filter { it.sourceUrl == track.sourceUrl }.mapNotNull { it.localUri } + listOfNotNull(track.localUri)).distinct()
+        if (uris.isEmpty()) return@withContext label
+        val tag = if (genre == MusicDao.GENRE_NONE) null else genre
+        // Don't let a dismissed dialog cancel mid-write; the rename is atomic either way.
+        withContext(NonCancellable) {
+            tagMutex.withLock {
+                var written = 0; var unsupported = 0; var failed = 0
+                for (uri in uris.mapNotNull { resolveFile(app, it) }.distinct()) {
+                    try {
+                        if (!uri.isFile || !uri.canWrite() || uri.absoluteFile.parentFile?.canWrite() != true) { failed++; continue }
+                        when (GenreTagger.writeGenre(uri, tag)) {
+                            GenreTagger.Outcome.WRITTEN -> {
+                                written++
+                                android.media.MediaScannerConnection.scanFile(app, arrayOf(uri.absolutePath), null, null)
+                            }
+                            GenreTagger.Outcome.UNCHANGED -> {}
+                            GenreTagger.Outcome.UNSUPPORTED -> unsupported++
+                        }
+                    } catch (e: Exception) {
+                        Log.e(TAG, "genre tag write failed for ${uri.name}", e); failed++
+                    }
+                }
+                when {
+                    failed > 0 -> "$label (saved; file tag not written)"
+                    unsupported > 0 -> "$label (saved; format has no tag support)"
+                    else -> label
+                }
+            }
+        }
+    }
 
     // ---------------------------------------------------------------- helpers
 

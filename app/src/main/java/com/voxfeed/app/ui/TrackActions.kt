@@ -138,7 +138,7 @@ internal fun TrackActionMenu(
                 var custom by remember { mutableStateOf("") }
                 fun apply(g: String) {
                     val v = g.trim().uppercase().ifBlank { MusicDao.GENRE_NONE }.take(16)
-                    scope.launch { dao.setGenreBySource(track.sourceUrl, v); done("Genre: $v") }
+                    scope.launch { done(com.voxfeed.app.data.SharedLibrary.setGenre(ctx, track, v)) }
                 }
                 Text("Assign Genre:", color = Palette.Dim, fontFamily = Mono, fontSize = 10.sp)
                 (GENRE_PRESETS + MusicDao.GENRE_NONE).chunked(3).forEach { row ->

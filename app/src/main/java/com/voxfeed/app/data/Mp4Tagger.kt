@@ -69,6 +69,70 @@ object Mp4Tagger {
         }
     }
 
+    private fun replaceChild(box: ByteArray, hdr: Int, type: String, make: (ByteArray?) -> ByteArray): ByteArray {
+        val k = children(box, hdr, box.size).firstOrNull { it.type == type }
+        val repl = make(k?.let { box.copyOfRange(it.pos, it.pos + it.size) })
+        val res = if (k == null) box + repl else box.copyOfRange(0, k.pos) + repl + box.copyOfRange(k.pos + k.size, box.size)
+        ByteBuffer.wrap(res).putInt(0, res.size)
+        return res
+    }
+
+    /**
+     * Writes a copy of [src] to [out] with the genre atom (©gen) set in moov/udta/meta/ilst, keeping every
+     * other tag/atom. [genre] null removes it. Returns false (caller discards output) if the layout is unsupported.
+     */
+    fun setGenre(src: File, out: OutputStream, genre: String?): Boolean = RandomAccessFile(src, "r").use { raf ->
+        val len = raf.length()
+        var pos = 0L
+        var moovPos = -1L; var moovSize = 0L; var mdatPos = -1L
+        while (pos + 8 <= len) {
+            raf.seek(pos)
+            var size = raf.readInt().toLong() and 0xFFFFFFFFL
+            val type = ByteArray(4).also { raf.readFully(it) }.toString(L1)
+            if (size == 1L) return false
+            if (size == 0L) size = len - pos
+            if (size < 8 || pos + size > len) return false
+            if (type == "moov" && moovPos < 0) { moovPos = pos; moovSize = size }
+            if (type == "mdat" && mdatPos < 0) mdatPos = pos
+            pos += size
+        }
+        if (moovPos < 0 || moovSize > 64L * 1024 * 1024) return false
+        val moov = ByteArray(moovSize.toInt()).also { raf.seek(moovPos); raf.readFully(it) }
+        val newMoov = try {
+            replaceChild(moov, 8, "udta") { udta ->
+                replaceChild(udta ?: box("udta"), 8, "meta") { meta ->
+                    val m = meta ?: box("meta", int(0), box("hdlr", int(0), int(0), "mdir".toByteArray(L1), ByteArray(12), ByteArray(1)))
+                    // Must be an ISO full-box meta with hdlr first; QuickTime-style meta is left alone.
+                    check(children(m, 12, m.size).firstOrNull()?.type == "hdlr")
+                    replaceChild(m, 12, "ilst") { ilst ->
+                        val ib = ilst ?: box("ilst")
+                        val kept = children(ib, 8, ib.size).filter { it.type != "\u00A9gen" && it.type != "gnre" }
+                            .map { ib.copyOfRange(it.pos, it.pos + it.size) }
+                        val items = kept + listOfNotNull(genre?.let { textItem("\u00A9gen", it) })
+                        box("ilst", *items.toTypedArray())
+                    }
+                }
+            }
+        } catch (e: IllegalStateException) { return false }
+        val delta = newMoov.size - moov.size
+        if (mdatPos > moovPos && delta != 0) shiftOffsets(newMoov, 8, newMoov.size, delta)
+
+        val buf = ByteArray(64 * 1024)
+        fun copy(from: Long, to: Long) {
+            raf.seek(from)
+            var left = to - from
+            while (left > 0) {
+                val n = raf.read(buf, 0, minOf(buf.size.toLong(), left).toInt())
+                if (n < 0) break
+                out.write(buf, 0, n); left -= n
+            }
+        }
+        copy(0, moovPos)
+        out.write(newMoov)
+        copy(moovPos + moovSize, len)
+        true
+    }
+
     /** Writes the tagged copy of [src] to [out]. Returns false (writing nothing) if the file can't be tagged safely. */
     fun tag(src: File, out: OutputStream, meta: Meta): Boolean = RandomAccessFile(src, "r").use { raf ->
         val len = raf.length()
