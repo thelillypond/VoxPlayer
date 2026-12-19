@@ -1,0 +1,161 @@
+/* VoxPlayer site styles. Base = standard dark audio theme.
+   Festive accents + snowfall live ONLY under body[data-theme="xmas"].
+   Remove that attribute from <body> to fall back to the standard theme. */
+:root {
+  --bg: #0b1411;
+  --panel: #0f1d18;
+  --panel-2: #14261f;
+  --border: #25392f;
+  --text: #e6efe9;
+  --muted: #93a89c;
+  --accent: #4fd1a5;       /* standard theme accent (teal) */
+  --accent-ink: #04130d;
+  --accent-2: #4fd1a5;
+  --glow: none;
+}
+body[data-theme="xmas"] {
+  --accent: #c82333;       /* crimson */
+  --accent-ink: #fff;
+  --accent-2: #e8b954;     /* gold */
+  --border: #2d4237;
+  --glow: 0 0 22px rgba(232, 185, 84, .12), 0 6px 18px rgba(0, 0, 0, .35);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.65;
+  padding: 1.5rem 1rem 3rem;
+  min-height: 100vh;
+}
+body[data-theme="xmas"] {
+  background: radial-gradient(ellipse at top, #12261f 0%, #0b1411 55%) fixed;
+}
+.container { max-width: 820px; margin: 0 auto; position: relative; z-index: 1; }
+a { color: var(--accent-2); }
+img { max-width: 100%; height: auto; display: block; }
+code { background: var(--panel-2); padding: .1em .4em; border-radius: 4px; font-size: .92em; }
+
+/* Snowfall (xmas only, pure CSS, decorative) */
+body[data-theme="xmas"]::before,
+body[data-theme="xmas"]::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-repeat: repeat;
+  opacity: .55;
+}
+body[data-theme="xmas"]::before {
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+    radial-gradient(2px 2px at 90px 120px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 160px 60px, #fff, transparent),
+    radial-gradient(2px 2px at 230px 180px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 300px 90px, #fff, transparent);
+  background-size: 340px 240px;
+  animation: snow-a 22s linear infinite;
+}
+body[data-theme="xmas"]::after {
+  background-image:
+    radial-gradient(3px 3px at 50px 80px, rgba(255,255,255,.9), transparent),
+    radial-gradient(2.5px 2.5px at 200px 20px, rgba(255,255,255,.9), transparent),
+    radial-gradient(3px 3px at 130px 200px, rgba(255,255,255,.9), transparent);
+  background-size: 420px 300px;
+  animation: snow-b 34s linear infinite;
+  opacity: .4;
+}
+@keyframes snow-a { to { background-position: 40px 240px; } }
+@keyframes snow-b { to { background-position: -60px 300px; } }
+@media (prefers-reduced-motion: reduce) {
+  body[data-theme="xmas"]::before,
+  body[data-theme="xmas"]::after { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* Header / hero */
+.badge {
+  display: inline-block;
+  font-size: .8rem;
+  letter-spacing: .04em;
+  padding: .3rem .8rem;
+  border: 1px solid var(--accent-2);
+  color: var(--accent-2);
+  border-radius: 999px;
+  background: rgba(232, 185, 84, .08);
+}
+body:not([data-theme="xmas"]) .xmas-only { display: none; }
+.hero { text-align: center; padding: 1.5rem 0 1rem; }
+.hero h1 { font-size: clamp(2.2rem, 9vw, 3.4rem); margin: .8rem 0 .3rem; letter-spacing: -.01em; }
+.hero h1 span { color: var(--accent-2); }
+.hero .tag { color: var(--muted); margin-bottom: 1rem; }
+.gift {
+  max-width: 34rem; margin: 0 auto 1.4rem;
+  font-size: 1.1rem; color: var(--text);
+}
+.topbar { margin-bottom: .5rem; font-size: .95rem; }
+
+/* Buttons */
+.cta-row { display: flex; flex-direction: column; gap: .8rem; max-width: 26rem; margin: 0 auto; }
+.btn {
+  display: block; text-align: center; text-decoration: none;
+  padding: 1rem 1.2rem; border-radius: 12px; font-weight: 700;
+  border: 2px solid var(--accent); color: var(--text);
+  min-height: 52px; font-size: 1rem;
+}
+.btn.primary {
+  background: var(--accent); color: var(--accent-ink);
+  font-size: 1.25rem; padding: 1.3rem 1.2rem;
+  box-shadow: var(--glow);
+}
+body[data-theme="xmas"] .btn.primary { border-color: var(--accent-2); }
+.btn.secondary { background: transparent; border-color: var(--accent-2); color: var(--accent-2); }
+.btn:hover, .btn:focus-visible { filter: brightness(1.12); }
+.note { color: var(--muted); font-size: .88rem; text-align: center; margin-top: .8rem; }
+
+/* Cards */
+.card, section.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.2rem 1.2rem;
+  margin: 1.3rem 0;
+  box-shadow: var(--glow);
+}
+body[data-theme="xmas"] .card { border-top: 2px solid var(--accent-2); }
+h2 { font-size: 1.35rem; margin-bottom: .6rem; color: var(--accent-2); }
+h3 { font-size: 1.05rem; margin: 1rem 0 .3rem; color: var(--text); }
+p { margin: .5rem 0; }
+ul, ol { margin: .5rem 0 .5rem 1.3rem; }
+li { margin: .3rem 0; }
+
+.steps { list-style: none; margin: 0; counter-reset: s; }
+.steps li { counter-increment: s; display: flex; gap: .8rem; align-items: flex-start; margin: .8rem 0; }
+.steps li::before {
+  content: counter(s);
+  flex: 0 0 2rem; height: 2rem; line-height: 2rem; text-align: center;
+  background: var(--accent); color: var(--accent-ink); border-radius: 50%; font-weight: 700;
+}
+
+/* Screenshots */
+.shots { display: grid; grid-template-columns: 1fr; gap: 1.2rem; }
+@media (min-width: 560px) { .shots { grid-template-columns: 1fr 1fr; } }
+figure.shot { background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: .6rem; }
+figure.shot img { border-radius: 8px; margin: 0 auto; max-height: 560px; width: auto; }
+figcaption { color: var(--muted); font-size: .85rem; text-align: center; margin-top: .5rem; }
+figure.inline { max-width: 300px; margin: 1rem auto; }
+
+/* Manual */
+.toc ol { columns: 1; }
+.toc a { display: block; padding: .35rem 0; }
+.manual h2 { padding-top: .2rem; }
+.manual .card { scroll-margin-top: 1rem; }
+.manual p, .manual li { color: #f1f6f3; }
+.callout { border-left: 4px solid var(--accent-2); background: var(--panel-2); padding: .7rem 1rem; border-radius: 0 8px 8px 0; margin: 1rem 0; }
+.faq dt { font-weight: 700; color: var(--accent-2); margin-top: 1rem; }
+.faq dd { margin: .2rem 0 0; }
+footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 2rem; }

@@ -3,238 +3,73 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>VoxPlayer - Video Feed & Audio Deck</title>
-    <style>
-        :root {
-          --bg: #0b0d0c;
-          --panel: #121715;
-          --border: #283830;
-          --phosphor: #4af626;
-          --amber: #ffb000;
-          --text: #d4e0d8;
-          --muted: #7f9487;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-          background: var(--bg);
-          color: var(--text);
-          font-family: "Courier New", Courier, monospace;
-          line-height: 1.6;
-          padding: 2rem 1rem;
-        }
-        .container {
-          max-width: 860px;
-          margin: 0 auto;
-          background: var(--panel);
-          border: 1px solid var(--border);
-          padding: 2rem;
-          box-shadow: 0 0 24px rgba(74, 246, 38, 0.08);
-        }
-        .status {
-          color: var(--amber);
-          font-size: 0.85rem;
-          letter-spacing: 0.1em;
-          margin-bottom: 0.5rem;
-        }
-        h1 {
-          color: var(--phosphor);
-          font-size: 2rem;
-          letter-spacing: 0.06em;
-          margin-bottom: 0.75rem;
-        }
-        h2.section-title {
-          color: var(--phosphor);
-          font-size: 1.15rem;
-          letter-spacing: 0.06em;
-          border-bottom: 1px solid var(--border);
-          padding-bottom: 0.4rem;
-          margin: 2.25rem 0 1rem;
-        }
-        .tagline {
-          font-size: 1.05rem;
-          margin-bottom: 1.75rem;
-          color: var(--text);
-        }
-        .cta {
-          display: inline-block;
-          background: var(--phosphor);
-          color: #050806;
-          font-weight: bold;
-          text-decoration: none;
-          padding: 0.85rem 1.5rem;
-          letter-spacing: 0.05em;
-          margin-bottom: 0.5rem;
-        }
-        .cta:hover { background: #6bff4d; }
-        .sub-cta {
-          display: block;
-          color: var(--muted);
-          font-size: 0.85rem;
-          margin-bottom: 2rem;
-        }
-        .sub-cta a, .guide a { color: var(--amber); text-decoration: none; }
-        .sub-cta a:hover, .guide a:hover { text-decoration: underline; }
-        .grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-          gap: 1rem;
-        }
-        .card {
-          border: 1px solid var(--border);
-          padding: 1rem;
-          background: #0e1210;
-        }
-        .card h3 {
-          color: var(--amber);
-          font-size: 1rem;
-          margin-bottom: 0.4rem;
-        }
-        .card p { font-size: 0.9rem; color: var(--muted); }
-        .shots {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-          gap: 0.85rem;
-        }
-        .shot {
-          border: 1px solid var(--border);
-          background: #0e1210;
-          padding: 0.5rem;
-          text-align: center;
-        }
-        .shot img {
-          width: 100%;
-          height: auto;
-          display: block;
-          border: 1px solid #1d2923;
-          margin-bottom: 0.5rem;
-        }
-        .shot span {
-          font-size: 0.78rem;
-          color: var(--amber);
-        }
-        .guide {
-          border: 1px solid var(--border);
-          background: #0e1210;
-          padding: 1.25rem;
-        }
-        .guide ol {
-          padding-left: 1.25rem;
-          color: var(--text);
-          font-size: 0.92rem;
-        }
-        .guide li { margin-bottom: 0.6rem; }
-        .guide li:last-child { margin-bottom: 0; }
-        .note {
-          margin-top: 0.85rem;
-          font-size: 0.85rem;
-          color: var(--muted);
-        }
-        .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; }
-        .cta-row .cta { margin-bottom: 0; text-align: center; }
-        .cta.secondary { background: transparent; color: var(--phosphor); border: 1px solid var(--phosphor); }
-        .cta.secondary:hover { background: rgba(74, 246, 38, 0.1); }
-        .install { border: 1px solid var(--border); background: #0e1210; padding: 1rem 1.25rem; margin-bottom: 2rem; font-size: 0.88rem; }
-        .install h3 { color: var(--amber); font-size: 0.95rem; margin-bottom: 0.4rem; }
-        .install ol { padding-left: 1.25rem; }
-        .shot .ph { display: none; aspect-ratio: 9 / 16; width: 100%; margin-bottom: 0.5rem; border: 1px dashed var(--border);
-          background: repeating-linear-gradient(45deg, #0e1210, #0e1210 10px, #121715 10px, #121715 20px);
-          color: var(--muted); font-size: 0.72rem; align-items: center; justify-content: center; padding: 0.5rem; }
-        .shot.missing img { display: none; }
-        .shot.missing .ph { display: flex; }
-        .shot small { display: block; color: var(--muted); font-size: 0.7rem; margin-top: 0.2rem; }
-        footer {
-          border-top: 1px solid var(--border);
-          margin-top: 2rem;
-          padding-top: 1rem;
-          font-size: 0.85rem;
-          color: var(--muted);
-        }
-    </style>
+    <meta name="theme-color" content="#0b1411" />
+    <meta name="description" content="VoxPlayer: ad-free YouTube channel feeds and an offline audio deck for Android. Download the APK." />
+    <title>VoxPlayer - Holiday Gift Edition</title>
+    <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<!-- Remove data-theme="xmas" below to turn off all holiday styling and snowfall. -->
+<body data-theme="xmas">
 <main class="container">
-    <div class="status">AD-FREE AUDIO, PODCASTS &amp; VIDEO // v1.2.0</div>
-    <h1>VoxPlayer</h1>
-    <p class="tagline">
-        An ad-free Android audio, podcast, and video-stream player with full Android Auto support and zero-login Spotify playlist importing. Local-first, no Google account, no Shorts, no recommendations.
-    </p>
-    <div class="cta-row">
-        <a class="cta" href="https://github.com/thelillypond/VoxPlayer/releases/latest/download/voxplayer1.2.0.apk">DOWNLOAD APK (v1.2.0)</a>
-        <a class="cta secondary" href="https://github.com/thelillypond/VoxPlayer">VIEW ON GITHUB</a>
-    </div>
-    <span class="sub-cta">Android 8.0+ &middot; Open source: <a href="https://github.com/thelillypond/VoxPlayer">thelillypond/VoxPlayer</a></span>
+    <header class="hero">
+        <span class="badge"><span class="xmas-only">🎄 Merry Christmas — Holiday Gift Edition • </span>v1.2.1</span>
+        <h1>Vox<span>Player</span></h1>
+        <p class="tag">Video feeds &amp; audio deck for Android</p>
+        <p class="gift">A little holiday gift — tap below to install VoxPlayer on Android.</p>
 
-    <section class="install">
-        <h3>// 3-STEP SIDELOAD &amp; ANDROID AUTO SETUP</h3>
-        <ol>
-            <li>Download the APK and, when Android asks, allow <strong>Install unknown apps</strong> for your browser or file manager.</li>
-            <li>Open the downloaded file and tap <strong>Install</strong>, then launch VoxPlayer once.</li>
-            <li>For Android Auto: open Android Auto settings, tap the version number 10 times to enable developer mode, then in its menu turn on <strong>Unknown sources</strong>. VoxPlayer then appears in your head unit's media apps.</li>
+        <div class="cta-row">
+            <a class="btn primary" href="https://github.com/thelillypond/VoxPlayer/releases/latest/download/VoxPlayer.apk">⬇ Download VoxPlayer APK</a>
+            <a class="btn secondary" href="manual.html">Read the Manual</a>
+        </div>
+        <p class="note">Android only (8.0+). The APK will not install on iPhone or desktop.</p>
+    </header>
+
+    <section class="card" id="install">
+        <h2>Install in 3 steps</h2>
+        <ol class="steps">
+            <li><div><strong>Tap Download.</strong> The VoxPlayer APK saves to your phone.</div></li>
+            <li><div><strong>Allow installs from your browser if prompted.</strong> Android will ask once — turn on “Allow from this source”, then go back and tap Install.</div></li>
+            <li><div><strong>Open &amp; Enjoy.</strong> Launch VoxPlayer and add your first channel or audio.</div></li>
         </ol>
+        <p class="note">Need more help? See the <a href="manual.html#install">installing &amp; updating guide</a>.</p>
     </section>
 
-    <section class="grid">
-        <div class="card">
-            <h3>[01] ANDROID AUTO READY</h3>
-            <p>Browse Cached Tracks, Playlists, Favorites, Podcasts, and Video Playlists on your head unit with Play All / Shuffle, queue controls, and voice search.</p>
-        </div>
-        <div class="card">
-            <h3>[02] ZERO-LOGIN SPOTIFY IMPORTER</h3>
-            <p>Paste public Spotify playlist links or import CSV/TXT exports (Exportify, Chosic, TuneMyMusic) to build playable playlists automatically.</p>
-        </div>
-        <div class="card">
-            <h3>[03] INSTANT STREAM &amp; OFFLINE CACHE</h3>
-            <p>Play immediately or queue non-blocking background downloads, with automatic expired-URL refresh so streams keep playing.</p>
-        </div>
-        <div class="card">
-            <h3>[04] YOUTUBE FEEDS &amp; AI CHAPTERS</h3>
-            <p>Follow channels ad-free with AI chapter breakdowns and background audio playback.</p>
-        </div>
-        <div class="card">
-            <h3>[05] ONE-FILE JSON BACKUP &amp; RESTORE</h3>
-            <p>Export and restore all feeds, playlists, and tracks in a single <code>.json</code> file.</p>
-        </div>
+    <section class="card" id="whats-new">
+        <h2>What's New in v1.2.1</h2>
+        <ul>
+            <li><strong>Fixed YouTube playback extraction</strong> — videos and audio load reliably again.</li>
+            <li><strong>Screen stays awake during audio playback</strong> while you're watching the Audio Deck.</li>
+        </ul>
     </section>
 
-    <h2 class="section-title">// INTERFACE TELEMETRY</h2>
+    <h2 style="margin-top:1.8rem">A look inside</h2>
     <section class="shots">
         <figure class="shot">
-            <img src="screenshots/audio-deck.png" alt="VoxPlayer Audio Deck and Offline Cache" loading="lazy" onerror="this.parentNode.classList.add('missing')" />
-            <div class="ph">[ screenshots/audio-deck.png ]</div>
-            <span>[AUDIO DECK &amp; OFFLINE CACHE]</span>
+            <img src="screenshots/voxdeck.png" alt="VoxPlayer Audio Deck" loading="lazy" width="448" height="1000" />
+            <figcaption>The Audio Deck</figcaption>
         </figure>
         <figure class="shot">
-            <img src="screenshots/android-auto.png" alt="VoxPlayer on the Android Auto head unit" loading="lazy" onerror="this.parentNode.classList.add('missing')" />
-            <div class="ph">[ screenshots/android-auto.png ]</div>
-            <span>[ANDROID AUTO HEAD UNIT VIEW]</span>
+            <img src="screenshots/extract.png" alt="Extract Audio-Stream dialog with track list" loading="lazy" width="448" height="1000" />
+            <figcaption>Extract audio from a link</figcaption>
         </figure>
         <figure class="shot">
-            <img src="screenshots/spotify-import.png" alt="VoxPlayer Spotify playlist importer" loading="lazy" onerror="this.parentNode.classList.add('missing')" />
-            <div class="ph">[ screenshots/spotify-import.png ]</div>
-            <span>[SPOTIFY PLAYLIST IMPORTER]</span>
+            <img src="screenshots/feed.png" alt="Channel video feed" loading="lazy" width="448" height="1000" />
+            <figcaption>Your video feed</figcaption>
         </figure>
         <figure class="shot">
-            <img src="screenshots/feed-chapters.png" alt="VoxPlayer channel feed with AI chapters" loading="lazy" onerror="this.parentNode.classList.add('missing')" />
-            <div class="ph">[ screenshots/feed-chapters.png ]</div>
-            <span>[CHANNEL FEED &amp; AI CHAPTERS]</span>
+            <img src="screenshots/chapters.png" alt="Video player with chapters" loading="lazy" width="448" height="1000" />
+            <figcaption>Chapters in the player</figcaption>
         </figure>
-    </section>
-
-    <h2 class="section-title">// SETUP: FREE GEMINI API KEY</h2>
-    <section class="guide">
-        <ol>
-            <li>Open <a href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener">Google AI Studio (aistudio.google.com/api-keys)</a> and sign in with any Google account.</li>
-            <li>Click <strong>Create API key</strong> in the top-right corner and select or create a Google Cloud project when prompted (no billing or credit card required for the free tier).</li>
-            <li>Copy the generated API key string.</li>
-            <li>Open <strong>VoxPlayer</strong>, go to <strong>Settings</strong>, paste the key into the <strong>Gemini API Key</strong> field, and save.</li>
-        </ol>
-        <p class="note">
-            PRIVACY NOTE: Your key is stored locally on your device and sent only directly to Google's Gemini API when you trigger an on-demand video scan.
-        </p>
+        <figure class="shot">
+            <img src="screenshots/scan.png" alt="AI summary scan result" loading="lazy" width="448" height="1000" />
+            <figcaption>AI video summary</figcaption>
+        </figure>
     </section>
 
     <footer>
-        VoxPlayer v1.2.0 &middot; Sideload note: enable "Install unknown apps" for your browser when prompted by Android.
+        VoxPlayer v1.2.1 · <a href="manual.html">Manual</a> ·
+        <a href="https://github.com/thelillypond/VoxPlayer">GitHub</a>
+        <span class="xmas-only"><br />Happy holidays! 🎁</span>
     </footer>
 </main>
 </body>
