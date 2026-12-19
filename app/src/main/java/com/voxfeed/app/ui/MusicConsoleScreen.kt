@@ -158,6 +158,45 @@ private fun buildMusicItem(t: MusicTrackEntity, local: String?, playlistName: St
         .build()
 }
 
+/**
+ * Keeps the screen on ONLY while the shared audio player is playing. Hosted once at the app root (VoxApp)
+ * so it survives deck <-> library <-> feed navigation. Owns its own MediaController and tracks
+ * Player.isPlaying; re-syncs on ON_RESUME.
+ */
+@Composable
+fun KeepScreenOnWhilePlaying() {
+    val ctx = LocalContext.current
+    val view = androidx.compose.ui.platform.LocalView.current
+    val lifecycleOwner = androidx.compose.ui.platform.LocalLifecycleOwner.current
+    var playing by remember { mutableStateOf(false) }
+    DisposableEffect(Unit) {
+        val token = SessionToken(ctx, ComponentName(ctx, VoxMediaLibraryService::class.java))
+        val future = MediaController.Builder(ctx, token).buildAsync()
+        var mc: MediaController? = null
+        val l = object : Player.Listener {
+            override fun onIsPlayingChanged(isPlaying: Boolean) { playing = isPlaying }
+            override fun onPlaybackStateChanged(playbackState: Int) { mc?.let { playing = it.isPlaying } }
+        }
+        future.addListener({
+            runCatching { future.get() }.onSuccess { c -> mc = c; c.addListener(l); playing = c.isPlaying }
+        }, ContextCompat.getMainExecutor(ctx))
+        val obs = androidx.lifecycle.LifecycleEventObserver { _, e ->
+            if (e == androidx.lifecycle.Lifecycle.Event.ON_RESUME) mc?.let { playing = it.isPlaying }
+        }
+        lifecycleOwner.lifecycle.addObserver(obs)
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(obs)
+            mc?.removeListener(l)
+            MediaController.releaseFuture(future)
+        }
+    }
+    DisposableEffect(view, playing) {
+        android.util.Log.d("KeepScreenOn", "keepScreenOn=$playing")
+        view.keepScreenOn = playing
+        onDispose { view.keepScreenOn = false }
+    }
+}
+
 /** Entry point: main audio deck, or the Library manager. Active playlist is shared between both. */
 @Composable
 fun MusicConsoleScreen(onExit: () -> Unit) {
@@ -214,6 +253,15 @@ private fun MusicConsoleMain(onExit: () -> Unit, activeId: Long, setActiveId: (L
             MediaController.releaseFuture(future)
             controller = null
         }
+    }
+    // After backgrounding and returning, re-sync with the real player state so the flag stays correct.
+    val lifecycleOwner = androidx.compose.ui.platform.LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner, controller) {
+        val obs = androidx.lifecycle.LifecycleEventObserver { _, e ->
+            if (e == androidx.lifecycle.Lifecycle.Event.ON_RESUME) controller?.let { deck = it.snapshot() }
+        }
+        lifecycleOwner.lifecycle.addObserver(obs)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(obs) }
     }
     LaunchedEffect(controller, deck.isPlaying) {
         val c = controller ?: return@LaunchedEffect

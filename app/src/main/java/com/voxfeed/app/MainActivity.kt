@@ -118,6 +118,7 @@ private fun channelName(ch: ChannelEntity, titles: Map<String, String>): String 
 @Composable
 fun VoxApp(vm: FeedViewModel) {
     var showDeck by rememberSaveable { mutableStateOf(false) }
+    com.voxfeed.app.ui.KeepScreenOnWhilePlaying()
     if (showDeck) {
         MusicConsoleScreen(onExit = { showDeck = false })
         return
