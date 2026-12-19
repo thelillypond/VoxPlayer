@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
@@ -12,7 +12,7 @@
 <main class="container manual">
     <p class="topbar"><a href="index.html">← Back to Download</a></p>
     <header class="hero" style="padding-top:.5rem">
-        <span class="badge"><span class="xmas-only">🎄 Holiday Gift Edition • </span>v1.2.1</span>
+        <span class="badge"><span class="xmas-only">🎄 Holiday Gift Edition • </span>v1.3.0</span>
         <h1>Vox<span>Player</span> Manual</h1>
         <p class="tag">Everything you need to use VoxPlayer on Android.</p>
     </header>
@@ -38,7 +38,8 @@
             <li>Tap <strong>Open</strong>.</li>
         </ol>
         <h3>Updating</h3>
-        <p>Download the newest APK the same way and install it over the existing app. Your channels, playlists and tracks are kept. For peace of mind you can first use <strong>Settings → Backup &amp; Restore → Export Backup (.json)</strong>.</p>
+        <p>Starting with v1.3.0, future updates install directly over the existing app and keep your data intact: download the newest APK the same way and tap Install. Coming from an older, pre-1.3.0 build? See the Export/Import Backup note just below.</p>
+        <div class="callout"><strong>Upgrading from a pre-1.3.0 build?</strong> v1.3.0 installs as a separate app, so it won't carry over your data automatically. In the old app, open <strong>Settings → Backup &amp; Restore → Export Backup (.json)</strong>. Then open the new VoxPlayer and use <strong>Import Backup (.json)</strong> to bring your library over. Once everything looks right, uninstall the old VoxPlayer icon.</div>
         <h3>Permissions you may be asked for</h3>
         <ul>
             <li><strong>Notifications</strong> — for new-video alerts and the playback notification.</li>
@@ -160,7 +161,7 @@
             <dd>Yes — just install the new APK over it; your data stays. If Android refuses (e.g. “App not installed”), export a backup from <strong>Settings → Export Backup (.json)</strong>, uninstall the old version, install the new one, and use <strong>Import Backup (.json)</strong>.</dd>
 
             <dt>A video or track won't play</dt>
-            <dd>Check your connection and try again. Old stream links expire — reopen the track or video to fetch a fresh one. Make sure you're on the latest version (v1.2.1 fixed YouTube playback extraction). For reliable offline listening, use <em>Cache Offline</em> or <em>Download</em>.</dd>
+            <dd>Check your connection and try again. Old stream links expire — reopen the track or video to fetch a fresh one. Make sure you're on the latest version (v1.3.0 fixed YouTube playback extraction). For reliable offline listening, use <em>Cache Offline</em> or <em>Download</em>.</dd>
 
             <dt>AI Summary says no key is set</dt>
             <dd>Add a Gemini API key in <strong>Settings → AI Summary</strong>.</dd>
@@ -177,9 +178,10 @@
     </section>
 
     <footer>
-        <a href="index.html">← Back to Download</a> · VoxPlayer v1.2.1
+        <a href="index.html">← Back to Download</a> · VoxPlayer v1.3.0
         <span class="xmas-only"><br />Happy holidays! 🎁</span>
     </footer>
 </main>
+<script src="snow.js" defer></script>
 </body>
 </html>

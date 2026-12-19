@@ -1,4 +1,4 @@
-/* VoxPlayer site styles. Base = standard dark audio theme.
+﻿/* VoxPlayer site styles. Base = standard dark audio theme.
    Festive accents + snowfall live ONLY under body[data-theme="xmas"].
    Remove that attribute from <body> to fall back to the standard theme. */
 :root {
@@ -38,44 +38,6 @@ body[data-theme="xmas"] {
 a { color: var(--accent-2); }
 img { max-width: 100%; height: auto; display: block; }
 code { background: var(--panel-2); padding: .1em .4em; border-radius: 4px; font-size: .92em; }
-
-/* Snowfall (xmas only, pure CSS, decorative) */
-body[data-theme="xmas"]::before,
-body[data-theme="xmas"]::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background-repeat: repeat;
-  opacity: .55;
-}
-body[data-theme="xmas"]::before {
-  background-image:
-    radial-gradient(2px 2px at 20px 30px, #fff, transparent),
-    radial-gradient(2px 2px at 90px 120px, #fff, transparent),
-    radial-gradient(1.5px 1.5px at 160px 60px, #fff, transparent),
-    radial-gradient(2px 2px at 230px 180px, #fff, transparent),
-    radial-gradient(1.5px 1.5px at 300px 90px, #fff, transparent);
-  background-size: 340px 240px;
-  animation: snow-a 22s linear infinite;
-}
-body[data-theme="xmas"]::after {
-  background-image:
-    radial-gradient(3px 3px at 50px 80px, rgba(255,255,255,.9), transparent),
-    radial-gradient(2.5px 2.5px at 200px 20px, rgba(255,255,255,.9), transparent),
-    radial-gradient(3px 3px at 130px 200px, rgba(255,255,255,.9), transparent);
-  background-size: 420px 300px;
-  animation: snow-b 34s linear infinite;
-  opacity: .4;
-}
-@keyframes snow-a { to { background-position: 40px 240px; } }
-@keyframes snow-b { to { background-position: -60px 300px; } }
-@media (prefers-reduced-motion: reduce) {
-  body[data-theme="xmas"]::before,
-  body[data-theme="xmas"]::after { animation: none; }
-  html { scroll-behavior: auto; }
-}
 
 /* Header / hero */
 .badge {
@@ -159,3 +121,5 @@ figure.inline { max-width: 300px; margin: 1rem auto; }
 .faq dt { font-weight: 700; color: var(--accent-2); margin-top: 1rem; }
 .faq dd { margin: .2rem 0 0; }
 footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 2rem; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

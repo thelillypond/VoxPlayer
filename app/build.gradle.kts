@@ -7,7 +7,7 @@ android {
     namespace = "com.voxfeed.app"
     compileSdk = 34
     defaultConfig {
-        applicationId = "com.voxfeed.app"
+        applicationId = "com.thelillypond.voxplayer"
         minSdk = 26
         targetSdk = 34
         versionCode = 2
